@@ -25,4 +25,4 @@ Each decision gets the next D-number: the decision, its status and date, and the
 
 **D6. Pages builds and deploys in separate jobs.** _Accepted, 11 Dec 2026._
 - **Why:** on 11 Dec `deploy-pages` ran one second after the upload and found no artifact; re-running the whole run then left two `github-pages` artifacts, which it also rejects.
-- **How:** `pages.yml` has `build` (run, upload), `deploy` and `keepalive` (D3) jobs; a failed deploy is re-run alone with the artifact kept.
+- **How:** `pages.yml` has a `build` job (run, upload, keep-alive of D3) and a `deploy` job; a failed deploy is re-run alone with the artifact kept.
