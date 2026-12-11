@@ -19,10 +19,10 @@ jobs:
       (github.event_name == 'schedule' && vars.DO_RUN == 'true') ||
       (github.event_name == 'workflow_dispatch')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
           cache: 'pip'
@@ -56,7 +56,7 @@ jobs:
         run: tail -30 wrangler.log || true
 
       - name: Upload podcast.rss artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: podcast-rss
           path: podcast.rss
