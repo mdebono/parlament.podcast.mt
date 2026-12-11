@@ -26,3 +26,7 @@ Each decision gets the next D-number: the decision, its status and date, and the
 **D6. Pages builds and deploys in separate jobs.** _Accepted, 11 Dec 2026._
 - **Why:** on 11 Dec `deploy-pages` ran one second after the upload and found no artifact; re-running the whole run then left two `github-pages` artifacts, which it also rejects.
 - **How:** `pages.yml` has a `build` job (run, upload, keep-alive of D3) and a `deploy` job; a failed deploy is re-run alone with the artifact kept.
+
+**D7. Workflows use the current major of each GitHub Action.** _Accepted, 11 Dec 2026._
+- **Why:** the older majors ran with Node 20 deprecation warnings.
+- **How:** `checkout@v7`, `setup-python@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`, `upload-artifact@v7` in all three workflows.
