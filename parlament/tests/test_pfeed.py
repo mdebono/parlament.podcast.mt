@@ -170,7 +170,8 @@ class TestWriteFeedCdata(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             path = os.path.join(tmpdir, 'podcast.rss')
             pfeed.write_feed(feed, path)
-            return open(path, encoding='utf8').read()
+            with open(path, encoding='utf8') as f:
+                return f.read()
 
     def test_html_description_wrapped_in_cdata_verbatim(self):
         # Content already carries its own entity-escaping (e.g. from
